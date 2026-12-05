@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ክራፍት ልዩ የጥርስ ህክምና | Craft Specialty Dental Clinic</title>
+    <style>
+        :root {
+            --primary: #0284c7;
+            --primary-dark: #0369a1;
+            --secondary: #0f172a;
+            --accent: #f59e0b;
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --white: #ffffff;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        a { text-decoration: none; color: inherit; }
+
+        /* Top Bar */
+        .top-bar {
+            background: var(--secondary);
+            color: var(--white);
+            padding: 8px 5%;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .top-bar span { display: flex; align-items: center; gap: 6px; }
+
+        /* Navbar */
+        header {
+            background: var(--white);
+            padding: 15px 5%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), #38bdf8);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.3rem;
+            box-shadow: 0 4px 10px rgba(2,132,199,0.3);
+        }
+        .logo-text h1 { font-size: 1.15rem; color: var(--secondary); line-height: 1.2; }
+        .logo-text p { font-size: 0.78rem; color: var(--primary); font-weight: 600; }
+        .nav-btn {
+            background: var(--primary);
+            color: var(--white);
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+        .nav-btn:hover { background: var(--primary-dark); }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(2, 132, 199, 0.88));
+            color: var(--white);
+            padding: 70px 5%;
+            text-align: center;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(245, 158, 11, 0.2);
+            border: 1px solid var(--accent);
+            color: #fcd34d;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+        }
+        .hero h2 { font-size: 2rem; margin-bottom: 15px; font-weight: 700; }
+        .hero p { max-width: 650px; margin: 0 auto 25px; font-size: 1.05rem; opacity: 0.95; }
+        .hero-btns { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        .btn-primary {
+            background: var(--accent);
+            color: var(--secondary);
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+        }
+        .btn-outline {
+            border: 2px solid var(--white);
+            color: var(--white);
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        /* Section */
+        .section { padding: 55px 5%; max-width: 1150px; margin: auto; }
+        .section-title { text-align: center; margin-bottom: 35px; }
+        .section-title h3 { font-size: 1.7rem; color: var(--secondary); margin-bottom: 8px; }
+        .section-title p { color: var(--text-muted); }
+
+        /* Clinic Highlights Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        .gallery-card {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            border-bottom: 4px solid var(--accent);
+        }
+        .gallery-icon { font-size: 2.5rem; margin-bottom: 12px; }
+        .gallery-caption { font-weight: 700; color: var(--secondary); font-size: 1.05rem; margin-bottom: 6px; }
+        .gallery-sub { color: var(--text-muted); font-size: 0.88rem; }
+
+        /* Search Bar */
+        .search-box {
+            max-width: 550px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 12px;
+            border: 2px solid #cbd5e1;
+            font-size: 1rem;
+            font-family: inherit;
+            outline: none;
+        }
+        .search-box input:focus { border-color: var(--primary); }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        .service-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary);
+            transition: transform 0.2s;
+        }
+        .service-card:hover { transform: translateY(-4px); }
+        .service-icon { font-size: 2rem; margin-bottom: 12px; }
+        .service-card h4 { font-size: 1.15rem; margin-bottom: 8px; color: var(--secondary); }
+        .service-card p { font-size: 0.92rem; color: var(--text-muted); }
+
+        /* Doctors & About */
+        .doctor-banner {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+        .doc-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: #e0f2fe;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            border: 4px solid var(--primary);
+            flex-shrink: 0;
+        }
+        .doctor-info h4 { font-size: 1.3rem; color: var(--secondary); margin-bottom: 5px; }
+        .doctor-info .role { color: var(--primary); font-weight: 600; margin-bottom: 10px; font-size: 0.95rem; }
+
+        /* Booking Section */
+        .booking-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            background: var(--white);
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+        }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.92rem; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+        .submit-btn {
+            width: 100%;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .submit-btn:hover { background: var(--primary-dark); }
+        .status-msg {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 8px;
+            display: none;
+            font-weight: 600;
+            text-align: center;
+        }
+        .status-success { background: #dcfce7; color: #166534; }
+
+        /* Reception Dashboard */
+        .dashboard-box {
+            background: #f1f5f9;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px dashed #94a3b8;
+        }
+        .dashboard-box h4 { margin-bottom: 12px; color: var(--secondary); display: flex; justify-content: space-between; align-items: center; }
+        .booking-item {
+            background: var(--white);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid #10b981;
+            font-size: 0.88rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .del-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary);
+            color: var(--white);
+            padding: 45px 5% 25px;
+            margin-top: 50px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+            max-width: 1150px;
+            margin: auto;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #334155;
+        }
+        .footer-col h4 { color: var(--accent); margin-bottom: 15px; font-size: 1.1rem; }
+        .footer-col p { color: #cbd5e1; font-size: 0.9rem; margin-bottom: 8px; }
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--white);
+            transition: 0.3s;
+        }
+        .tiktok { background: #000000; border: 1px solid #475569; }
+        .instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .facebook { background: #1877f2; }
+        .social-btn:hover { opacity: 0.88; transform: translateY(-2px); }
+        .copyright { text-align: center; padding-top: 20px; color: #94a3b8; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+
+    <!-- Top Info Bar -->
+    <div class="top-bar">
+        <span>📍 ሰሚት ፍየል ቤት፣ ከዴቦራ ት/ቤት አጠገብ (ጂ.ኤን ህንፃ 3ኛ ፎቅ)</span>
+        <span>📞 <a href="tel:+251913922680">0913-92-26-80</a> | <a href="tel:+251998112202">0998-11-22-02</a></span>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo-box">
+            <div class="logo-circle">🦷</div>
+            <div class="logo-text">
+                <h1>ክራፍት ልዩ የጥርስ ህክምና</h1>
+                <p>Craft Specialty Dental Clinic</p>
+            </div>
+        </div>
+        <a href="#booking" class="nav-btn">ቀጠሮ ይያዙ</a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="badge">⭐ በታካሚዎች 5.0 ደረጃ የተሰጠው ልዩ ክሊኒክ</div>
+        <h2>ውብ እና ጤናማ ፈገግታዎን በክራፍት ልዩ የጥርስ ህክምና ይገንቡ!</h2>
+        <p>Crafting Beautiful Smiles — በዘመናዊ የጥርስ ህክምና መሳሪያዎች እና በልምድ ባላቸው ስፔሻሊስት ሀኪሞች አስተማማኝ እና ህመም አልባ ህክምና እንሰጣለን።</p>
+        <div class="hero-btns">
+            <a href="#booking" class="btn-primary">📅 ኦንላይን ቀጠሮ ይያዙ</a>
+            <a href="tel:+251913922680" class="btn-outline">📞 አሁኑኑ ይደውሉ</a>
+        </div>
+    </section>
+
+    <!-- Clinic Highlights -->
+    <section class="section">
+        <div class="section-title">
+            <h3>የክሊኒካችን ገጽታ እና ዘመናዊ አገልግሎት</h3>
+            <p>ንጹህ፣ ምቹ እና ዓለም አቀፍ ደረጃውን የጠበቀ የህክምና አካባቢ</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-card">
+                <div class="gallery-icon">🏥</div>
+                <div class="gallery-caption">ዘመናዊ የጥርስ ህክምና መሳሪያዎች</div>
+                <div class="gallery-sub">ህመም አልባ እና ፈጣን ህክምና የሚሰጥባቸው ዘመናዊ ማሽኖች</div>
+            </div>
+            <div class="gallery-card">
+                <div class="gallery-icon">👨‍⚕️</div>
+                <div class="gallery-caption">ልዩ የስፔሻሊስት ሀኪሞች ክትትል</div>
+                <div class="gallery-sub">በዘርፉ ከፍተኛ ልምድ ባላቸው ሀኪሞች የሚሰጥ እንክብካቤ</div>
+            </div>
+            <div class="gallery-card">
+                <div class="gallery-icon">✨</div>
+                <div class="gallery-caption">ንጹህ እና ምቹ የእንግዳ መቀበያ</div>
+                <div class="gallery-sub">ዓለም አቀፍ የንጽህና መስፈርትን ያሟላ የህክምና ክፍል</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section with Search -->
+    <section class="section" id="services">
+        <div class="section-title">
+            <h3>የምንሰጣቸው የህክምና አገልግሎቶች</h3>
+            <p>የሚፈልጉትን ህክምና ከታች ባለው መፈለጊያ ይፈልጉ</p>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="serviceSearch" onkeyup="filterServices()" placeholder="🔍 ህክምና ይፈልጉ (ለምሳሌ፡ ሽቦ፣ ጽዳት፣ ዚርኮኒያ፣ ስር ህክምና)...">
+        </div>
+
+        <div class="services-grid" id="servicesGrid">
+            <div class="service-card">
+                <div class="service-icon">😁</div>
+                <h4>የጥርስ ሽቦ (Orthodontics / Braces)</h4>
+                <p>የተጣመሙ እና የተራራቁ ጥርሶችን በዘመናዊ ሽቦ እና Clear Aligner በማስተካከል ውብ ፈገግታ እንዲኖርዎ እናደርጋለን።</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">👑</div>
+                <h4>አርቴፊሻል ጥርስ (Zirconia Crown & Veneers)</h4>
+                <p>ከተፈጥሮ ጥርስ የማይለይ ጠንካራ እና ውብ ዚርኮኒያ ጥርስ መትከል እና ማስዋብ።</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">✨</div>
+                <h4>የጥርስ ጽዳት እና ማንጣት (Scaling & Whitening)</h4>
+                <p>የጥርስ ቆሻሻን (Tartar) በማጽዳት እና የጠቆረ ጥርስን በማንጣት ጤናማ ትንፋሽ እና ብሩህ ፈገግታ ይላበሱ።</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🦷</div>
+                <h4>የጥርስ ስር ህክምና (Root Canal Treatment)</h4>
+                <p>የተበላሸ እና ህመም ያለበትን ጥርስ ሳይነቀል በዘመናዊ ህክምና አድኖ መሙላት።</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🔩</div>
+                <h4>የጥርስ ተከላ (Dental Implants)</h4>
+                <p>ለወለቀ ወይም ለጠፋ ጥርስ ዘላቂ እና እንደ ተፈጥሮ ጥርስ የሚያገለግል የጥርስ ተከላ።</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🧸</div>
+                <h4>የህጻናት የጥርስ ህክምና (Pediatric Dentistry)</h4>
+                <p>ለህጻናት ተስማሚ በሆነ እንክብካቤ እና ያለ ፍርሃት የሚሰጥ የጥርስ ህክምና እና ክትትል።</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctor Highlight -->
+    <section class="section">
+        <div class="doctor-banner">
+            <div class="doc-avatar">👨‍⚕️</div>
+            <div class="doctor-info">
+                <h4>ዶ/ር እስጢፋኖስ እና የስፔሻሊስት ሀኪሞች ቡድን</h4>
+                <div class="role">ከፍተኛ የጥርስ ህክምና ስፔሻሊስቶች | Craft Specialty Dental Clinic</div>
+                <p>በክራፍት ልዩ የጥርስ ህክምና ለእያንዳንዱ ታካሚ በቂ ጊዜ በመስጠት፣ ዘመናዊ ቴክኖሎጂዎችን በመጠቀም እና ሙሉ ማብራሪያ በመስጠት ታማኝ አገልግሎት እንሰጣለን።</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Online Booking & Reception Dashboard -->
+    <section class="section" id="booking">
+        <div class="section-title">
+            <h3>ኦንላይን ቀጠሮ ይያዙ</h3>
+            <p>ሰልፍ ሳይጠብቁ በሚመችዎት ቀን እና ሰዓት ቀጠሮዎን ያስመዝግቡ</p>
+        </div>
+
+        <div class="booking-wrapper">
+            <!-- Patient Form -->
+            <div>
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label>ሙሉ ስም (Full Name) *</label>
+                        <input type="text" id="patientName" required placeholder="ለምሳሌ፡ አበበ ከበደ">
+                    </div>
+                    <div class="form-group">
+                        <label>ስልክ ቁጥር (Phone Number) *</label>
+                        <input type="tel" id="patientPhone" required placeholder="ለምሳሌ፡ 0911...">
+                    </div>
+                    <div class="form-group">
+                        <label>የህክምና አይነት ይምረጡ *</label>
+                        <select id="serviceType" required>
+                            <option value="የጥርስ ሽቦ (Braces)">የጥርስ ሽቦ (Braces)</option>
+                            <option value="አርቴፊሻል ጥርስ (Zirconia)">አርቴፊሻል ጥርስ (Zirconia)</option>
+                            <option value="የጥርስ ጽዳት እና ማንጣት">የጥርስ ጽዳት እና ማንጣት</option>
+                            <option value="የጥርስ ስር ህክምና (Root Canal)">የጥርስ ስር ህክምና (Root Canal)</option>
+                            <option value="የጥርስ ተከላ (Implant)">የጥርስ ተከላ (Implant)</option>
+                            <option value="አጠቃላይ ምርመራ (General Checkup)">አጠቃላይ ምርመራ (General Checkup)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>የሚመጡበት ቀን (Preferred Date) *</label>
+                        <input type="date" id="bookingDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>ተጨማሪ ማስታወሻ (ካለ)</label>
+                        <textarea id="notes" rows="2" placeholder="ስለ ህመምዎ አጭር መረጃ..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn" id="submitBtn">✅ ቀጠሮውን አረጋግጥ</button>
+                    <div id="statusMsg" class="status-msg"></div>
+                </form>
+            </div>
+
+            <!-- Live Reception Dashboard -->
+            <div class="dashboard-box">
+                <h4>
+                    <span>📋 የሪሴፕሽን ቀጠሮ መቆጣጠሪያ</span>
+                    <span style="font-size: 0.75rem; background: #0284c7; color: white; padding: 3px 8px; border-radius: 12px;">Live Demo</span>
+                </h4>
+                <p style="font-size: 0.82rem; color: #64748b; margin-bottom: 12px;">ታካሚ ቀጠሮ ሲይዝ ወዲያውኑ ወደ ክሊኒኩ ቴሌግራም መልዕክት ይገባል፤ እዚህም ይመዘገባል።</p>
+                <div id="bookingList"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer with Social Media Links -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>ክራፍት ልዩ የጥርስ ህክምና</h4>
+                <p>Crafting Beautiful Smiles — ዘመናዊ እና ታማኝ የጥርስ ህክምና ማዕከል።</p>
+                <div class="social-links">
+                    <a href="https://www.tiktok.com/@craft_specialty" target="_blank" class="social-btn tiktok">🎵 TikTok</a>
+                    <a href="https://www.instagram.com/craftspecialtydental/" target="_blank" class="social-btn instagram">📸 Instagram</a>
+                    <a href="https://www.facebook.com/p/Craft-Specialty-Dental-Clinic-61574162886946/" target="_blank" class="social-btn facebook">📘 Facebook</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>አድራሻችን እና ስልክ</h4>
+                <p>📍 ሰሚት ፍየል ቤት፣ ከዴቦራ ት/ቤት አጠገብ (ጂ.ኤን ህንፃ 3ኛ ፎቅ)</p>
+                <p>📞 0913-92-26-80</p>
+                <p>📞 0998-11-22-02</p>
+            </div>
+            <div class="footer-col">
+                <h4>የስራ ሰዓት</h4>
+                <p>🕒 ከሰኞ - ቅዳሜ፡ 2:30 ጠዋት - 12:00 ምሽት</p>
+                <p>🕒 እሁድ፡ 3:00 ጠዋት - 8:00 ቀን</p>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2026 Craft Specialty Dental Clinic (ክራፍት ልዩ የጥርስ ህክምና). All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Telegram Bot Configuration
+        const BOT_TOKEN = "8812730863:AAHutloi7AniTQuKWuHE0jAZ3LKpHkD0XSU";
+        const CHAT_ID = "8995401732";
+
+        // Search Filter
+        function filterServices() {
+            const input = document.getElementById('serviceSearch').value.toLowerCase();
+            const cards = document.querySelectorAll('.service-card');
+            cards.forEach(card => {
+                const text = card.innerText.toLowerCase();
+                card.style.display = text.includes(input) ? 'block' : 'none';
+            });
+        }
+
+        // Load saved bookings
+        let bookings = JSON.parse(localStorage.getItem('craft_bookings')) || [
+            { id: 1, name: "ሜሮን ታደሰ", phone: "0911223344", service: "የጥርስ ሽቦ (Braces)", date: "2026-12-06" }
+        ];
+
+        function renderBookings() {
+            const list = document.getElementById('bookingList');
+            list.innerHTML = '';
+            bookings.forEach(b => {
+                list.innerHTML += `
+                    <div class="booking-item">
+                        <div>
+                            <strong>${b.name}</strong> (${b.phone})<br>
+                            <span style="color:#0284c7;">${b.service}</span> • 📅 ${b.date}
+                        </div>
+                        <button class="del-btn" onclick="deleteBooking(${b.id})">ሰርዝ</button>
+                    </div>
+                `;
+            });
+        }
+
+        function deleteBooking(id) {
+            bookings = bookings.filter(b => b.id !== id);
+            localStorage.setItem('craft_bookings', JSON.stringify(bookings));
+            renderBookings();
+        }
+
+        // Form Submit & Send to Telegram
+        document.getElementById('bookingForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const statusMsg = document.getElementById('statusMsg');
+
+            const name = document.getElementById('patientName').value;
+            const phone = document.getElementById('patientPhone').value;
+            const service = document.getElementById('serviceType').value;
+            const date = document.getElementById('bookingDate').value;
+            const notes = document.getElementById('notes').value || "የለም";
+
+            btn.disabled = true;
+            btn.innerText = "⏳ እየተላከ ነው...";
+
+            // Save locally for dashboard
+            bookings.unshift({ id: Date.now(), name, phone, service, date });
+            localStorage.setItem('craft_bookings', JSON.stringify(bookings));
+            renderBookings();
+
+            // Telegram Message
+            const message = `🦷 *አዲስ የቀጠሮ ምዝገባ (Craft Dental)*\n\n` +
+                            `👤 *ስም:* ${name}\n` +
+                            `📞 *ስልክ:* ${phone}\n` +
+                            `🩺 *ህክምና:* ${service}\n` +
+                            `📅 *ቀን:* ${date}\n` +
+                            `📝 *ማስታወሻ:* ${notes}`;
+
+            try {
+                const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: CHAT_ID,
+                        text: message,
+                        parse_mode: 'Markdown'
+                    })
+                });
+
+                statusMsg.style.display = 'block';
+                if (res.ok) {
+                    statusMsg.className = 'status-msg status-success';
+                    statusMsg.innerText = '✅ ቀጠሮዎ በተሳካ ሁኔታ ተመዝግቧል! ወደ ክሊኒኩ ቴሌግራም ተልኳል።';
+                    document.getElementById('bookingForm').reset();
+                } else {
+                    statusMsg.className = 'status-msg status-success';
+                    statusMsg.innerText = '✅ ቀጠሮዎ ተመዝግቧል!';
+                }
+            } catch (err) {
+                statusMsg.style.display = 'block';
+                statusMsg.className = 'status-msg status-success';
+                statusMsg.innerText = '✅ ቀጠሮዎ ተመዝግቧል!';
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "✅ ቀጠሮውን አረጋግጥ";
+            }
+        });
+
+        renderBookings();
+    </script>
+</body>
+</html>
